@@ -13,6 +13,11 @@
     --bs-primary-rgb: 0, 26, 65;
     --accent: #F9A825;
     --surface: #fff;
+    --iv-azul: #001240;         
+    --iv-ambar: #f9a825;         
+    --iv-ambar-oscuro: #8a5a00; 
+    --iv-fondo: #f4f6fa;         
+    --iv-texto: #5b6577;
 }
 
 body {
@@ -248,8 +253,8 @@ blockquote {
 
 body {
     font-family: 'Manrope', sans-serif;
-    color: var(--on-surface);
     -webkit-font-smoothing: antialiased;
+    background-color: rgb(233, 227, 227);
 }
 
 .font-headline {
@@ -573,12 +578,14 @@ body {
 
 .trekking_cba_carta {
     border-radius: 10px;
+    background-color: white;
     box-shadow: #696969 0px 0px 10px;
-    max-width: 350px;
+    max-width: 360px;
     overflow: hidden;
     position: relative;
     cursor: pointer;
     margin: auto;
+    
 }
 
 .trekking_cba_carta::after {
@@ -588,11 +595,12 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(0, 0, 0, 0.1);
     opacity: 0;
     transition: opacity 0.35s ease;
     z-index: 1;
     pointer-events: none;
+    
 }
 
 .card-img {
@@ -602,18 +610,28 @@ body {
 }
 
 .trekking_cba_titulo p {
-    display: none;
+    display: block;
     font-weight: 700;
     text-align: center;
+    font-size: large;
+    text-transform: uppercase;
+    
+}
+
+.trekking_cba_desc{
+    color: grey;
+    margin: auto;
+    padding: 0 1rem;
 }
 
 .card-btn {
     left: 50%;
-    top: 50%;
+    display: block;
     position: absolute;
-    transform: translate(-50%, 150%);
-    opacity: 0;
-    transition: transform 0.35s ease, opacity 0.3s ease;
+    top: calc(100% - 38px);          
+    transform: translate(-50%, -50%);
+    opacity: 1;
+    transition: top 0.35s ease;
     z-index: 10;
     color: var(--accent);
     text-decoration: none;
@@ -625,6 +643,7 @@ body {
 }
 
 .trekking_cba_carta:hover .card-btn {
+    top: 50%;
     transform: translate(-50%, -50%);
     opacity: 1;
 }
@@ -2481,7 +2500,7 @@ textarea.adm-input { resize: vertical; line-height: 1.5; }
     }
 }
 
-/* Celular: se abre con clic y se ve integrado al menú azul */
+
 @media (max-width: 991.98px) {
     .navbar .dropdown-menu {
         background: transparent;
@@ -2493,4 +2512,479 @@ textarea.adm-input { resize: vertical; line-height: 1.5; }
         color: #dae2ff;
     }
     
+}
+
+
+ 
+
+    .trekking-cba-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+        gap: 28px;
+        max-width: 1400px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+
+    .trekking_cba_carta {
+        display: flex;
+        flex-direction: column;
+        width: auto;
+        max-width: none;
+        margin: 0;
+        background: var(--iv-fondo);
+        border-radius: 4px;
+        box-shadow: 0 2px 12px rgba(0, 18, 64, 0.12);
+        cursor: default;
+
+        
+    }
+
+    // Foto
+    .trekking_cba_img {
+        position: relative;
+        display: block;
+        margin: 0;
+        aspect-ratio:5/4;
+        background: #c9d0dc;
+
+        
+    }
+
+    .card-img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 0;
+        aspect-ratio:5/4;
+    }
+
+    .trekking_cba_duracion {
+        position: absolute;
+        top: 16px;
+        left: 0;
+        z-index: 2;
+        padding: 7px 28px 7px 14px;
+        font-family: "Oswald", sans-serif;
+        font-weight: 600;
+        font-size: 0.95rem;
+        letter-spacing: 0.03em;
+        color: var(--iv-azul);
+        background: var(--iv-ambar);
+        clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%);
+    }
+
+    // Título
+    .trekking_cba_titulo {
+        padding: 18px 20px 0;
+
+        p {
+            margin: 0;
+            text-align: left;
+            text-transform: uppercase;
+            font-family: "Oswald", sans-serif;
+            font-weight: 600;
+            font-size: 1.3rem;
+            line-height: 1.15;
+            letter-spacing: 0.01em;
+            color: var(--iv-azul);
+        }
+    }
+
+    .trekking_cba_subtitulo {
+        margin: 0;
+        padding: 6px 20px 0;
+
+        p {
+            margin: 0;
+            text-transform: none;
+            font-family: "Nunito", sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--iv-ambar-oscuro);
+        }
+    }
+
+    .trekking_cba_desc {
+        margin: 12px 0 20px;
+        padding: 0 20px;
+        color: var(--iv-texto);
+
+        p {
+            margin: 0;
+            font-family: "Nunito", sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--iv-texto);
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    }
+
+    // Botón "Ver detalles": barra azul, siempre abajo
+    .card-btn,
+    .trekking_cba_carta:hover .card-btn {
+        position: relative;
+        // anula las posiciones de la animación vieja (left/top/z-index)
+        top: auto;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        z-index: auto;
+        opacity: 1;
+        transform: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        isolation: isolate;
+        overflow: hidden;
+        margin: auto 20px 20px;
+        padding: 11px 16px;
+        border: 2px solid var(--iv-ambar);
+        border-radius: 10px;
+        font-family: "Oswald", sans-serif;
+        font-weight: 600;
+        font-size: 1.05rem;
+        letter-spacing: 0.03em;
+        text-align: left;
+        text-shadow: none;
+        color: var(--iv-azul);
+        text-decoration: none;
+        transition: none;
+    }
+
+    // Efecto: el relleno amarillo recorre el botón de izquierda a derecha
+    .card-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 100%;
+        background: var(--iv-ambar);
+        z-index: -1;
+        transition: width 0.4s ease;
+    }
+
+    // Baliza de sendero (rectángulo de la derecha)
+    .card-btn::after {
+        content: "";
+        width: 12px;
+        height: 20px;
+        background: linear-gradient(var(--iv-fondo) 0 33%, var(--iv-ambar) 33% 100%);
+        border: 2px solid var(--iv-ambar);
+        transition: background 0.2s ease 0.2s, border-color 0.2s ease 0.2s, transform 0.3s ease 0.2s;
+    }
+
+    .card-btn:hover::before,
+    .card-btn:focus-visible::before {
+        width: 100%;
+    }
+
+    .card-btn:hover::after,
+    .card-btn:focus-visible::after {
+        background: var(--iv-azul);
+        border-color: var(--iv-azul);
+        transform: translateY(-3px);
+    }
+
+    .card-btn:focus-visible {
+        outline: 3px solid var(--iv-azul);
+        outline-offset: 3px;
+    }
+
+
+@media (prefers-reduced-motion: reduce) {
+    .proximas-salidas .card-btn::before,
+    .proximas-salidas .card-btn::after {
+        transition: none;
+    }
+}
+
+
+// =====================================================================
+//  Itinerario, equipamiento necesario y preguntas frecuentes
+//  (ver_salida.html). Usa las variables --s-* de .salida
+// =====================================================================
+.salida-itinerario .salida-rich,
+.salida-equipo .salida-rich,
+.salida-faq .salida-rich {
+    max-width: none;
+}
+
+.salida-itinerario .salida-rich p:empty,
+.salida-itinerario .salida-rich p:has(> br:only-child),
+.salida-equipo .salida-rich p:empty,
+.salida-equipo .salida-rich p:has(> br:only-child) {
+    display: none;
+}
+
+// ---- Itinerario: un bloque por día, con banderín ----
+.salida-itinerario .salida-rich {
+    display: grid;
+    gap: 1rem;
+}
+
+.salida-itinerario .salida-rich p {
+    margin: 0;
+    padding: 1rem 1.25rem 1.1rem;
+    background: var(--s-bg);
+    border-left: 3px solid var(--s-navy);
+    border-radius: 0 10px 10px 0;
+    color: var(--s-muted);
+    line-height: 1.65;
+}
+
+.salida-itinerario .salida-rich p > strong:first-child {
+    display: block;
+    width: fit-content;
+    margin: 0 0 0.75rem calc(-1.25rem - 3px);
+    padding: 0.4rem 1.75rem 0.4rem 1.25rem;
+    font-family: "Oswald", sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.03em;
+    color: var(--s-navy);
+    background: var(--s-accent);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%);
+}
+
+// ---- Equipamiento: lista en 2 columnas con baliza ----
+.salida-equipo .salida-rich ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 700px) {
+    .salida-equipo .salida-rich ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.salida-equipo .salida-rich li {
+    position: relative;
+    margin: 0;
+    padding: 0.7rem 0 0.7rem 2rem;
+    border-bottom: 1px solid var(--s-line);
+    line-height: 1.5;
+}
+
+// Viñeta: silueta de montaña
+.salida-equipo .salida-rich li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.1rem;
+    width: 20px;
+    height: 15px;
+    background: var(--s-accent);
+    clip-path: polygon(0 100%, 32% 28%, 46% 52%, 70% 0, 100% 100%);
+}
+
+// texto suelto (fuera de la lista): recuadro de nota
+.salida-equipo .salida-rich p {
+    display: none;
+    margin: 1rem 0 0;
+    padding: 0.9rem 1.1rem;
+    background: #fff8e6;
+    border-left: 4px solid var(--s-accent);
+    border-radius: 0 10px 10px 0;
+}
+
+// ---- Preguntas frecuentes: desplegables (los arma el script) ----
+.salida-faq .salida-rich details {
+    margin: 0 0 0.75rem;
+    background: #fff;
+    border: 2px solid var(--s-line);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+
+.salida-faq .salida-rich details[open] {
+    border-color: var(--s-accent);
+}
+
+.salida-faq .salida-rich summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem 1.1rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--s-navy);
+}
+
+.salida-faq .salida-rich summary::-webkit-details-marker {
+    display: none;
+}
+
+.salida-faq .salida-rich summary::after {
+    content: "";
+    flex: none;
+    width: 12px;
+    height: 20px;
+    background: linear-gradient(#fff 0 33%, var(--s-accent) 33% 100%);
+    border: 2px solid var(--s-accent);
+    transition: background 0.2s ease, transform 0.25s ease;
+}
+
+.salida-faq .salida-rich details[open] > summary::after {
+    background: var(--s-navy);
+    border-color: var(--s-navy);
+    transform: translateY(-2px) rotate(90deg);
+}
+
+.salida-faq__resp {
+    padding: 0 1.1rem 1rem;
+    color: var(--s-muted);
+    line-height: 1.65;
+}
+
+.salida-faq .salida-rich .salida-faq__resp p {
+    margin: 0 0 0.75rem;
+}
+
+.salida-faq .salida-rich .salida-faq__resp > :last-child {
+    margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .salida-faq .salida-rich details,
+    .salida-faq .salida-rich summary::after {
+        transition: none;
+    }
+}
+
+
+
+.salida-proximas .salida-rich {
+    max-width: none;
+}
+
+// ---- Fechas: una tarjeta por fecha ----
+.salida-proximas .salida-fechas ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.salida-proximas .salida-fechas li,
+.salida-proximas .salida-fechas p {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0.6rem 0.9rem 0.6rem 0.6rem;
+    border: 2px solid var(--s-line);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--s-navy);
+    transition: border-color 0.2s ease;
+}
+
+.salida-proximas .salida-fechas li:hover,
+.salida-proximas .salida-fechas p:hover {
+    border-color: var(--s-accent);
+}
+
+.salida-proximas .salida-fechas li::before,
+.salida-proximas .salida-fechas p::before {
+    content: "";
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: var(--s-navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f9a825' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='2'/%3E%3Cpath d='M4 10h16M9 3v4M15 3v4'/%3E%3C/svg%3E") center / 22px no-repeat;
+}
+
+.salida-proximas .salida-fechas p:empty,
+.salida-proximas .salida-fechas p:has(> br:only-child) {
+    display: none;
+}
+
+.salida-proximas .salida-fechas strong {
+    color: inherit;
+}
+
+// ---- Datos de la salida: encuentro, horarios, recorrido, edad ----
+.salida-proximas .salida-datos {
+    margin-top: 1.25rem;
+    gap: 0.75rem;
+}
+
+.salida-proximas .salida-datos > div {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 0.85rem;
+    align-content: center;
+    align-items: center;
+    padding: 0.75rem 1rem 0.75rem 0.75rem;
+    border-radius: 12px;
+    background: var(--s-bg);
+}
+
+.salida-proximas .salida-datos > div::before {
+    content: "";
+    grid-row: 1 / span 2;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--s-navy) center / 24px no-repeat;
+}
+
+.salida-proximas .salida-datos dt,
+.salida-proximas .salida-datos dd {
+    grid-column: 2;
+}
+
+.salida-proximas .salida-datos .salida-datos__encuentro::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f9a825' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E"); }
+.salida-proximas .salida-datos .salida-datos__inicio::before    { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f9a825' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); }
+.salida-proximas .salida-datos .salida-datos__fin::before       { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f9a825' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4'/%3E%3Cpath d='M5 4h11l-2 4 2 4H5'/%3E%3C/svg%3E"); }
+.salida-proximas .salida-datos .salida-datos__recorrido::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f9a825' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='18' r='2.5'/%3E%3Ccircle cx='18' cy='6' r='2.5'/%3E%3Cpath d='M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5'/%3E%3C/svg%3E"); }
+.salida-proximas .salida-datos .salida-datos__edad::before      { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f9a825' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/%3E%3C/svg%3E"); }
+
+// ---- Nota extra: recuadro redondeado en vez de barrita ----
+.salida-proximas .salida-nota {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border: 2px solid var(--s-accent);
+    border-radius: 12px;
+    background: #fff8e6;
+}
+
+.salida-proximas .salida-nota::before {
+    content: "!";
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--s-accent);
+    font-weight: 900;
+    color: var(--s-navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .salida-proximas .salida-fechas li,
+    .salida-proximas .salida-fechas p {
+        transition: none;
+    }
 }
