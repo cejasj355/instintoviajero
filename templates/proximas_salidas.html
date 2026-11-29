@@ -54,7 +54,7 @@
                         {% endif %}
                         {% if s.prox_desc %}
                         <div class="trekking_cba_desc">
-                            <p>{{s.prox_desc|safe}}</p>
+                            <p>{{s.prox_desc|striptags|truncate(130, False, '...')}}</p>
                         </div>
                         {% endif %}
                         <a class="card-btn" href="{{url_for('acciones.ver_salida', slug=s.slug)}}">Ver detalles</a>
