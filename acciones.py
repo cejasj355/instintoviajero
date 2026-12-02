@@ -41,10 +41,28 @@ def ver_salida(slug):
     return render_template('ver_salida.html', salida=salida)
 
 
+TIPOS_SALIDA = {
+    'verano': 'Verano en Carlos Paz',
+    'trekking-cordoba': 'Trekking todo el año',
+    'mendoza': 'Mendoza',
+    'expedicion-de-montaña': 'Expediciones de montaña',
+}
+
 @bp.route('/proximas_salidas')
-def proximas_salidas():
-    salidas = SalidaTrekking.query.all()
-    return render_template('proximas_salidas.html', salidas=salidas)
+@bp.route('/proximas_salidas/<tipo>')
+def proximas_salidas(tipo=None):
+    if tipo is None:
+        salidas = SalidaTrekking.query.all()
+    else:
+        if tipo not in TIPOS_SALIDA:
+            abort(404)
+        salidas = SalidaTrekking.query.filter_by(tipo_salida=tipo).all()
+    return render_template(
+        'proximas_salidas.html',
+        salidas=salidas,
+        tipo_actual=tipo,
+        tipos=TIPOS_SALIDA,
+    )
 
 @bp.route('/ver_blogs/<int:id>')
 def ver_blogs(id):
@@ -108,7 +126,6 @@ def enviar_formulario():
                 msg_admin.body = cuerpo_email
                 conn.send(msg_admin)
 
-            # Email de confirmación al Usuario
             if email_usuario:
                 msg_usuario = Message(
                     subject="Confirmación de Ficha Médica - Instinto Trekking",

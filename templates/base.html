@@ -72,19 +72,19 @@
             <div class="collapse navbar-collapse" id="navMain">
                 <ul class="navbar-nav ms-auto align-items-center">
                     <li class="nav-item"><a class="nav-link" href="/" aria-label="Inicio">Inicio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/acciones/proximas_salidas" aria-label="Excursiones">Excursiones</a></li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="/#cordoba" role="button" data-bs-toggle="dropdown" aria-expanded="false">Córdoba</a>
+                        <a class="nav-link dropdown-toggle" href="/#cordoba" role="button" data-bs-toggle="dropdown" aria-expanded="false">Excursiones</a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="/#verano_carlos_paz">Verano en Carlos Paz</a></li>
-                            <li><a class="dropdown-item" href="/#trekking_cba">Trekking todo el año</a></li>
+                            <li><a class="dropdown-item" href="{{url_for('acciones.proximas_salidas', tipo='verano')}}">Verano en Carlos Paz</a></li>
+                            <li><a class="dropdown-item" href="{{url_for('acciones.proximas_salidas', tipo='trekking-cordoba')}}">Trekking todo el año</a></li>
                         </ul>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="/#alta_montaña" role="button" data-bs-toggle="dropdown" aria-expanded="false">Montaña</a>
+                        <a class="nav-link dropdown-toggle" href="/#alta_montaña" role="button" data-bs-toggle="dropdown" aria-expanded="false">Expediciones</a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="/#norte">Norte</a></li>
-                            <li><a class="dropdown-item" href="/#mendoza">Mendoza</a></li>
+                            <li><a class="dropdown-item" href="{{url_for('acciones.proximas_salidas', tipo='mendoza')}}">Mendoza</a></li>
+                            <li><a class="dropdown-item" href="/acciones/ver-salida/travesia-tafi-del-valle-siambon">Tafí Siambon</a></li>
+                            <li><a class="dropdown-item" href="/acciones/ver-salida/trekking-tilcara-calilegua">Tilcara Calilegua</a></li>
                         </ul>
                     </li>
                     <li class="nav-item"><a class="nav-link" href="/acciones/mostrar_blogs" aria-label="Blogs">Blog</a></li>

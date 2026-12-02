@@ -30,72 +30,77 @@
         src="https://www.facebook.com/tr?id=637563278683166&ev=PageView&noscript=1"
         /></noscript>
 </head>
-<main class="proximas-salidas">
-    <div class="section-titles-subtitles">
-        <h2 class="section-title">ELEGI TU PRÓXIMA</h2>
-        <h3 class="section-subtitle">AVENTURA</h3>
+
+{# Tarjeta reutilizable: se usa una sola vez para todos los tipos de salida #}
+{% macro tarjeta(s) %}
+<div class="trekking_cba_carta">
+    <div class="trekking_cba_img">
+        <img src="{{ url_for('static', filename='uploads/'~s.foto_carta) }}" alt="{{ s.titulo }}" class="card-img" loading="lazy">
+        {% if s.dias %}<span class="trekking_cba_duracion">{{ s.dias }}</span>{% endif %}
     </div>
-    <section class="trekking_cba">
-        <div class="trekking-cba-grid">
-            {% for s in salidas%}
-                {% if s.tipo_salida == 'trekking-cordoba'%}
-                    <div class="trekking_cba_carta">
-                        <div class="trekking_cba_img">
-                            <img src="{{ url_for('static', filename='uploads/'~s.foto_carta) }}" alt="{{s.titulo}}" class="card-img" loading="lazy">
-                            {% if s.dias %}<span class="trekking_cba_duracion">{{s.dias}}</span>{% endif %}
-                        </div>
-                        <div class="trekking_cba_titulo">
-                            <p>{{s.titulo}}</p>
-                        </div>
-                        {% if s.subtitulo %}
-                        <div class="trekking_cba_subtitulo">
-                            <p>{{s.subtitulo}}</p>
-                        </div>
-                        {% endif %}
-                        {% if s.prox_desc %}
-                        <div class="trekking_cba_desc">
-                            <p>{{s.prox_desc|striptags|truncate(130, False, '...')}}</p>
-                        </div>
-                        {% endif %}
-                        <a class="card-btn" href="{{url_for('acciones.ver_salida', slug=s.slug)}}">Ver detalles</a>
-                    </div>
-                {% endif %}
-            {% endfor %}
-        </div>
-    </section>
-    
-    
-    <section class="expediciones-de-montaña">
+    <div class="trekking_cba_titulo">
+        <p>{{ s.titulo }}</p>
+    </div>
+    {% if s.subtitulo %}
+    <div class="trekking_cba_subtitulo">
+        <p>{{ s.subtitulo }}</p>
+    </div>
+    {% endif %}
+    {% if s.prox_desc %}
+    <div class="trekking_cba_desc">
+        <p>{{ s.prox_desc|striptags|truncate(130, False, '...') }}</p>
+    </div>
+    {% endif %}
+    <a class="card-btn" href="{{ url_for('acciones.ver_salida', slug=s.slug) }}">Ver detalles</a>
+</div>
+{% endmacro %}
+
+<main class="proximas-salidas">
+
+    {% if tipo_actual %}
+        {# ===== Vista filtrada: una sola categoría ===== #}
         <div class="section-titles-subtitles">
-            <h2 class="section-title">EXPEDICIONES DE MONTAÑA</h2>
+            <h2 class="section-title">{{ tipos[tipo_actual]|upper }}</h2>
         </div>
-        <div class="trekking-cba-grid">
-            {% for s in salidas %}
-                {%if s.tipo_salida == 'expedicion-de-montaña'%}
-                <div class="trekking_cba_carta">
-                    <div class="trekking_cba_img">
-                        <img src="{{ url_for('static', filename='uploads/'~s.foto_carta) }}" alt="{{s.titulo}}" class="card-img" loading="lazy">
-                        {% if s.dias %}<span class="trekking_cba_duracion">{{s.dias}}</span>{% endif %}
+        <section class="trekking_cba">
+            <div class="trekking-cba-grid">
+                {% for s in salidas %}
+                    {{ tarjeta(s) }}
+                {% else %}
+                    <div class="sin-salidas">
+                        <i class="fa-solid fa-mountain" aria-hidden="true"></i>
+                        <h3 class="sin-salidas__titulo">Estamos armando las próximas fechas</h3>
+                        <p class="sin-salidas__texto">Por ahora no hay salidas cargadas en esta categoría. Escribinos y te avisamos apenas se abra la inscripción.</p>
+                        <a class="sin-salidas__btn" href="https://api.whatsapp.com/send?phone=+5493541207389&text=Hola!%20Me%20gustaria%20recibir%20informacion%20sobre:%20{{ tipos[tipo_actual]|urlencode if tipo_actual }}" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar por WhatsApp
+                        </a>
                     </div>
-                    <div class="trekking_cba_titulo">
-                        <p>{{s.titulo}}</p>
-                    </div>
-                    {% if s.subtitulo %}
-                    <div class="trekking_cba_subtitulo">
-                        <p>{{s.subtitulo}}</p>
-                    </div>
-                    {% endif %}
-                    {% if s.prox_desc %}
-                    <div class="trekking_cba_desc">
-                        <p>{{s.prox_desc|safe}}</p>
-                    </div>
-                    {% endif %}
-                    <a class="card-btn" href="{{url_for('acciones.ver_salida', slug=s.slug)}}">Ver detalles</a>
+                {% endfor %}
+            </div>
+        </section>
+
+    {% else %}
+        <div class="section-titles-subtitles">
+            <h2 class="section-title">ELEGI TU PRÓXIMA</h2>
+            <h3 class="section-subtitle">AVENTURA</h3>
+        </div>
+
+        {% for slug, nombre in tipos.items() %}
+            {% set grupo = salidas|selectattr('tipo_salida', 'equalto', slug)|list %}
+            {% if grupo %}
+            <section class="trekking_cba">
+                <div class="section-titles-subtitles">
+                    <h2 class="section-title">{{ nombre|upper }}</h2>
                 </div>
-                {%endif%}
-            {%endfor%}
-            
-        </div>
-    </section>
+                <div class="trekking-cba-grid">
+                    {% for s in grupo %}
+                        {{ tarjeta(s) }}
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+
 </main>
 {% endblock %}

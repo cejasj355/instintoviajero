@@ -25,6 +25,8 @@
           <select class="adm-input" name="tipo-salida" id="tipo-salida">
             <option value="trekking-cordoba" {% if salida.tipo_salida == 'trekking-cordoba' %}selected{% endif %}>Trekking en Córdoba</option>
             <option value="expedicion-de-montaña" {% if salida.tipo_salida == 'expedicion-de-montaña' %}selected{% endif %}>Expediciones de montaña</option>
+            <option value="verano" {% if salida.tipo_salida == 'verano' %}selected{% endif %}>Verano</option>
+            <option value="mendoza" {% if salida.tipo_salida == 'mendoza' %}selected{% endif %}>Mendoza</option>
           </select>
         </div>
         <div class="adm-campo">

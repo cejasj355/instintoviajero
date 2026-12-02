@@ -3037,4 +3037,49 @@ textarea.adm-input {
   .salida-proximas .salida-fechas p {
     transition: none;
   }
+}
+.sin-salidas {
+  grid-column: 1/-1;
+  max-width: 560px;
+  margin: 2rem auto;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background: #fff;
+  border: 2px dashed #d9dce6;
+  border-radius: 16px;
+}
+.sin-salidas > i.fa-mountain {
+  font-size: 2.5rem;
+  color: #f5b800;
+  margin-bottom: 1rem;
+}
+.sin-salidas__titulo {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0b1a4a;
+}
+.sin-salidas__texto {
+  margin: 0 auto 1.5rem;
+  max-width: 42ch;
+  line-height: 1.5;
+  color: #5b6172;
+}
+.sin-salidas__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  background: #25d366;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.sin-salidas__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35);
 }/*# sourceMappingURL=style.css.map */

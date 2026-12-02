@@ -2985,3 +2985,53 @@ textarea.adm-input { resize: vertical; line-height: 1.5; }
         transition: none;
     }
 }
+.sin-salidas {
+  grid-column: 1 / -1;            // ocupa todo el ancho de la grilla
+  max-width: 560px;
+  margin: 2rem auto;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background: #fff;
+  border: 2px dashed #d9dce6;
+  border-radius: 16px;
+
+  > i.fa-mountain {
+    font-size: 2.5rem;
+    color: #f5b800;               // dorado del menú
+    margin-bottom: 1rem;
+  }
+
+  &__titulo {
+    margin: 0 0 .5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #0b1a4a;               // azul oscuro del nav
+  }
+
+  &__texto {
+    margin: 0 auto 1.5rem;
+    max-width: 42ch;
+    line-height: 1.5;
+    color: #5b6172;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .75rem 1.5rem;
+    border-radius: 10px;
+    background: #25d366;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(37, 211, 102, .35);
+    }
+  }
+}
