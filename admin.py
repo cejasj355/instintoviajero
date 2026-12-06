@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, url_for, jsonify
 from werkzeug.utils import secure_filename
-from models import Blog, SalidaTrekking
+from models import Blog, SalidaTrekking, SeccionSalida
 from app import db
 from flask import current_app
 import os
@@ -9,7 +9,7 @@ import os
 import uuid
 from PIL import Image
 from werkzeug.utils import secure_filename
-from acciones import admin_required
+from acciones import admin_required, TIPOS_SALIDA
 from app import *
 
 
@@ -247,7 +247,7 @@ def crear_post():
 @bp.route('/crear-salidas')
 @admin_required
 def plantilla_salidas():
-    return render_template('crear_salidas.html')
+    return render_template('crear_salidas.html', tipos=TIPOS_SALIDA)
 
 
 @bp.route('/lista-salidas')
@@ -319,7 +319,7 @@ def editar_salida(id):
         db.session.commit()
         return redirect(url_for('admin.lista_salidas'))
 
-    return render_template('editar_salidas.html', salida=salida)
+    return render_template('editar_salidas.html', salida=salida, tipos=TIPOS_SALIDA)
 
 @bp.route('/eliminar-salida/<int:id>', methods=['POST'])
 @admin_required
@@ -395,3 +395,25 @@ def eliminar_blog(id):
     db.session.commit()
 
     return redirect(url_for('admin.lista_blogs'))
+
+@bp.route('/secciones', methods=['GET', 'POST'])
+@admin_required
+def secciones_salidas():
+    # Una caja de texto por cada tipo de salida definido en TIPOS_SALIDA
+    claves = list(TIPOS_SALIDA.items())
+
+    if request.method == 'POST':
+        for clave, nombre in claves:
+            sec = SeccionSalida.query.filter_by(tipo=clave).first()
+            if not sec:
+                sec = SeccionSalida(tipo=clave)
+                db.session.add(sec)
+            # Si el título queda vacío, la página usa el nombre de siempre
+            sec.titulo = request.form.get(f'titulo_{clave}', '').strip()
+            sec.parrafo = request.form.get(f'parrafo_{clave}', '').strip()
+        db.session.commit()
+        return redirect(url_for('admin.secciones_salidas', ok=1))
+
+    datos = {s.tipo: s for s in SeccionSalida.query.all()}
+    return render_template('secciones.html', claves=claves, datos=datos,
+                           ok=request.args.get('ok'))

@@ -6,7 +6,7 @@ from extensions import db, mail
 from slugify import slugify
 from PIL import Image
 import os
-from models import Blog, FichaMedica, SalidaTrekking
+from models import Blog, FichaMedica, SalidaTrekking, SeccionSalida
 from functools import wraps
 from models import SalidaTrekking, Usuario
 from models import FichaMedica
@@ -57,12 +57,9 @@ def proximas_salidas(tipo=None):
         if tipo not in TIPOS_SALIDA:
             abort(404)
         salidas = SalidaTrekking.query.filter_by(tipo_salida=tipo).all()
-    return render_template(
-        'proximas_salidas.html',
-        salidas=salidas,
-        tipo_actual=tipo,
-        tipos=TIPOS_SALIDA,
-    )
+    secciones = {s.tipo: s for s in SeccionSalida.query.all()}
+    return render_template('proximas_salidas.html', salidas=salidas,
+                       tipo_actual=tipo, tipos=TIPOS_SALIDA, secciones=secciones)
 
 @bp.route('/ver_blogs/<int:id>')
 def ver_blogs(id):

@@ -17,11 +17,10 @@
       <div class="adm-grid">
         <div class="adm-campo">
           <label class="adm-label" for="tipo-salida">Tipo de salida</label>
-          <select class="adm-input" name="tipo-salida" id="tipo-salida">
-            <option value="verano">Verano 2027</option>
-            <option value="trekking-cordoba">Trekking en Córdoba</option>
-            <option value="mendoza">Mendoza</option>
-            <option value="expedicion-de-montaña">Expediciones de montaña</option>
+          <select name="tipo-salida" required>
+              {% for slug, nombre in tipos.items() %}
+              <option value="{{ slug }}" {% if salida is defined and salida.tipo_salida == slug %}selected{% endif %}>{{ nombre }}</option>
+              {% endfor %}
           </select>
         </div>
         <div class="adm-campo">

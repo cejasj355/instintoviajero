@@ -56,12 +56,15 @@
 {% endmacro %}
 
 <main class="proximas-salidas">
+    {% set secs = secciones|default({}) %}
 
     {% if tipo_actual %}
         {# ===== Vista filtrada: una sola categoría ===== #}
+        {% set sec = secs.get(tipo_actual) %}
         <div class="section-titles-subtitles">
-            <h2 class="section-title">{{ tipos[tipo_actual]|upper }}</h2>
+            <h2 class="section-title">{{ sec.titulo if sec and sec.titulo else tipos[tipo_actual]|upper }}</h2>
         </div>
+        {% if sec and sec.parrafo %}<p class="section-intro">{{ sec.parrafo }}</p>{% endif %}
         <section class="trekking_cba">
             <div class="trekking-cba-grid">
                 {% for s in salidas %}
@@ -80,18 +83,26 @@
         </section>
 
     {% else %}
-        <div class="section-titles-subtitles">
-            <h2 class="section-title">ELEGI TU PRÓXIMA</h2>
-            <h3 class="section-subtitle">AVENTURA</h3>
-        </div>
+        {% set sec = secs.get('general') %}
+            <div class="section-titles-subtitles">
+                {% if sec and sec.titulo %}
+                    <h2 class="section-title">{{ sec.titulo }}</h2>
+                {% else %}
+                    <h2 class="section-title">ELEGÍ TU PRÓXIMA</h2>
+                    <h3 class="section-subtitle">AVENTURA</h3>
+                {% endif %}
+            </div>
+        {% if sec and sec.parrafo %}<p class="section-intro">{{ sec.parrafo }}</p>{% endif %}
 
         {% for slug, nombre in tipos.items() %}
             {% set grupo = salidas|selectattr('tipo_salida', 'equalto', slug)|list %}
             {% if grupo %}
+            {% set sg = secs.get(slug) %}
             <section class="trekking_cba">
                 <div class="section-titles-subtitles">
-                    <h2 class="section-title">{{ nombre|upper }}</h2>
+                    <h2 class="section-title">{{ sg.titulo if sg and sg.titulo else nombre|upper }}</h2>
                 </div>
+                {% if sg and sg.parrafo %}<p class="section-intro">{{ sg.parrafo }}</p>{% endif %}
                 <div class="trekking-cba-grid">
                     {% for s in grupo %}
                         {{ tarjeta(s) }}

@@ -37,6 +37,18 @@
       </div>
     </section>
 
+
+    <section class="adm-panel" aria-labelledby="adm-textos">
+      <span class="adm-panel__icono" aria-hidden="true"><i class="fa-solid fa-heading"></i></span>
+      <h3 class="adm-panel__titulo" id="adm-textos">Textos de salidas</h3>
+      <p class="adm-panel__texto">Título y párrafo que se muestran arriba de cada página de salidas.</p>
+      <div class="adm-panel__acciones">
+        <a class="adm-btn adm-btn--primario" href="{{url_for('admin.secciones_salidas')}}">
+          <i class="fa-solid fa-pen" aria-hidden="true"></i> Editar textos
+        </a>
+      </div>
+    </section>
+
   </div>
 </main>
 {% endblock %}

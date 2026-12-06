@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Textos de salidas{% endblock %}
+
+{% block content %}
+<div class="section-titles-subtitles">
+  <h2 class="section-title">Textos de salidas</h2>
+</div>
+
+<main class="adm">
+  <form method="post" class="adm-secciones">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if ok %}<p class="adm-secciones__ok" role="status">Textos guardados.</p>{% endif %}
+
+    {% for clave, nombre in claves %}
+    {% set s = datos.get(clave) %}
+    <section class="adm-secciones__item" aria-labelledby="sec-{{ clave }}">
+      <h3 class="adm-secciones__nombre" id="sec-{{ clave }}">{{ nombre }}</h3>
+      <label>Título
+        <input type="text" name="titulo_{{ clave }}" maxlength="120" value="{{ s.titulo if s else '' }}" placeholder="{{ nombre }}">
+      </label>
+      <label>Párrafo breve
+        <textarea name="parrafo_{{ clave }}" rows="3" maxlength="400">{{ s.parrafo if s else '' }}</textarea>
+      </label>
+    </section>
+    {% endfor %}
+
+    <div class="adm-panel__acciones">
+      <button type="submit" class="adm-btn adm-btn--primario">
+        <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Guardar
+      </button>
+    </div>
+  </form>
+</main>
+{% endblock %}

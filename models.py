@@ -79,3 +79,10 @@ class FichaMedica(db.Model):
     expedicion = db.Column(db.String(150), nullable=False)
 
     datos_formulario = db.Column(db.JSON, nullable=False)
+
+class SeccionSalida(db.Model):
+    __tablename__ = 'seccion_salida'
+    id = db.Column(db.Integer, primary_key=True)
+    tipo = db.Column(db.String(60), unique=True, nullable=False)  
+    titulo = db.Column(db.String(120), nullable=False)
+    parrafo = db.Column(db.Text, default='')

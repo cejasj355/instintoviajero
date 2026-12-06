@@ -3082,4 +3082,83 @@ textarea.adm-input {
 .sin-salidas__btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35);
+}
+
+.adm-secciones {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+}
+
+.adm-secciones__item {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--a-card);
+  border: 1px solid var(--a-line);
+  border-radius: var(--a-radius);
+}
+
+.adm-secciones__nombre {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--a-navy);
+}
+
+.adm-secciones label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--a-text);
+}
+
+.adm-secciones input,
+.adm-secciones textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--a-line);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-weight: 400;
+  color: var(--a-text);
+}
+
+.adm-secciones input:focus,
+.adm-secciones textarea:focus {
+  outline: 3px solid rgba(249, 168, 37, 0.4);
+  border-color: var(--a-accent);
+}
+
+.adm-secciones__ok {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--a-accent);
+  border-radius: 10px;
+  background: #fff8e6;
+  font-weight: 700;
+  color: var(--a-navy);
+}
+
+.section-intro {
+  margin: 0 0 2rem;
+  padding: 0.5rem max(1.25rem, (100% - 680px) / 2) 2rem;
+  background: #001240;
+  border-bottom: 4px solid #f9a825;
+  color: rgba(255, 255, 255, 0.88);
+  text-align: center;
+  white-space: pre-line;
+  text-wrap: balance;
+  font-family: "Nunito", sans-serif;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.12rem);
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.section-titles-subtitles:has(+ .section-intro) {
+  padding-bottom: 6px;
 }/*# sourceMappingURL=style.css.map */
