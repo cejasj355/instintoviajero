@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 
 {% block title %}Sobre Nosotros{% endblock %}
+{% block description %}Conocé a Instinto Viajero: agencia de turismo de montaña fundada en 2019 por profesionales del turismo de Córdoba. Turismo responsable y sostenible.{% endblock %}
 
 {% block content %}
 
@@ -33,42 +34,37 @@
     <noscript><img height="1" width="1" style="display:none"
             src="https://www.facebook.com/tr?id=637563278683166&ev=PageView&noscript=1" /></noscript>
 </head>
-<main>
+<main class="nosotros-page">
     <div class="section-titles-subtitles">
-        <h1 class="section-title">SOBRE INSTINTO</h1>
+        <h1 class="section-title">SOBRE <span>INSTINTO</span></h1>
     </div>
     <div class="parrafo-img">
         <p class="section-parrafo">Somos una empresa fundada en el año 2019 por profesionales del Turismo de la
             provincia de Córdoba, apasionados por los viajes y que durante muchos años hemos caminado y explorado cada
-            rincón de este magnifico país que es Argentina. Desde La Quiaca a Ushuaia nos hemos maravillado con
+            rincón de este magnífico país que es Argentina. Desde La Quiaca a Ushuaia nos hemos maravillado con
             paisajes, personas, historias. Durante los años también vimos el crecimiento de la actividad y los impactos
             tanto positivos como negativos que esta conlleva, por lo que hoy tenemos la tarea de desarrollar un turismo
             responsable y sostenible. Deseamos que seas partícipe de nuestras experiencias y que puedas disfrutar de una
             oferta turística responsable, de calidad e inolvidable. Muchas gracias.</p>
-        <img src="../static/img/Fotos Página/SALIDAS_CBA/champaqui_clasico/fondo.webp" alt="Imagen del cerro champaqui">
+        <img src="../static/img/Fotos Página/SALIDAS_CBA/champaqui_clasico/fondo.webp" alt="Imagen del cerro champaqui" fetchpriority="high" decoding="async">
     </div>
-    <div class="prox-fechas nosotros-cuadros">
 
-        <div>
-            <div>
-                <h2 class="section-title section-title-nosotros">NUESTRA FILOSOFIA RESPONSABLE</h2>
-                <p class="section-parrafo-grid filosofia center">Nos apoyamos en 3 ejes fundamentales a la hora de hacer
-                    turismo: en lo sociocultural, involucrando a comunidades locales, interactuando con ella, generando
-                    beneficios; en lo económico, generando productos turísticos que generen ingresos a las comunidades donde
-                    se desarrollan las actividades; y en lo ambiental, cuidando el entorno, generando conciencia, teniendo
-                    en cuenta la capacidad de carga mediante grupos reducidos y desarrollando prácticas responsables con el
-                    ambiente .</p>
-            </div>
-        </div>
+    <div class="nos-datos">
+        <div class="nos-dato"><b>2019</b><span>Año de fundación</span></div>
+        <div class="nos-dato"><b>La Quiaca a Ushuaia</b><span>Caminamos y exploramos el país</span></div>
+        <div class="nos-dato"><b>Grupos reducidos</b><span>Cuidamos el entorno</span></div>
+    </div>
+
+    <div class="prox-fechas nosotros-cuadros">
         <div class="nosotros-grid">
             <div>
-                <h2 class="section-title section-title-nosotros">NUESTRA MISION</h2>
+                <h2 class="section-title section-title-nosotros">Nuestra misión</h2>
                 <p class="section-parrafo-grid center">Nuestra misión es crear experiencias turísticas únicas y de calidad
                     para nuestros clientes, involucrando a viajeros y comunidades locales, favoreciendo el desarrollo local.
                 </p>
             </div>
             <div>
-                <h2 class="section-title section-title-nosotros">NUESTRA VISION</h2>
+                <h2 class="section-title section-title-nosotros">Nuestra visión</h2>
                 <p class="section-parrafo-grid center">Nuestra visión es ofrecer un servicio de calidad y al mejor precio,
                     constituirnos como ejemplo de profesionalismo y posicionarnos como símbolo de experiencias inolvidables
                     y turismo responsable.</p>
@@ -98,6 +94,11 @@
             </div>
         </div>
 
+    </div>
+
+    <div class="nos-cta">
+        <p>¿Te sumás a la próxima salida?</p>
+        <a href="{{ url_for('acciones.proximas_salidas') }}">Ver próximas salidas</a>
     </div>
 </main>
 {% endblock %}

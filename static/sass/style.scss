@@ -3114,3 +3114,481 @@ textarea.adm-input { resize: vertical; line-height: 1.5; }
 .section-titles-subtitles:has(+ .section-intro) {
     padding-bottom: 6px;
 }
+
+
+// =====================================================================
+//  SOBRE NOSOTROS (nosotros.html): diseño nuevo con tus clases
+//  Todo va dentro de <main class="nosotros-page">, así no cambia
+//  nada en otras páginas. Hay un `* { font-family: Nunito }` global,
+//  por eso la fuente se declara en cada elemento.
+// =====================================================================
+.nosotros-page {
+    --nos-azul: #001240;
+    --nos-ambar: #f9a825;
+    --nos-fondo: #f4f6fa;
+    --nos-texto: #1b2333;
+    --nos-suave: #5b6577;
+    --nos-linea: #dde3ee;
+
+    padding-bottom: 72px;
+    color: var(--nos-texto);
+}
+
+.nosotros-page *,
+.nosotros-page *::before,
+.nosotros-page *::after {
+    box-sizing: border-box;
+}
+
+// ---- Portada: franja del título + texto y foto ----
+.nosotros-page .section-titles-subtitles {
+    padding: 56px 1rem 8px;
+}
+
+.nosotros-page h1.section-title {
+    display: block;
+    margin: 0;
+    text-align: center;
+    font-family: "Oswald", sans-serif;
+    font-weight: 600;
+    font-size: clamp(2.2rem, 1.6rem + 3vw, 3.6rem);
+    line-height: 1.05;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: #fff;
+}
+
+.nosotros-page h1.section-title span {
+    color: var(--nos-ambar);
+}
+
+.nosotros-page .parrafo-img {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 0 48px;
+    align-items: start;
+    padding: 24px max(1.25rem, calc((100% - 1100px) / 2)) 110px;
+    background: var(--nos-azul);
+    border-bottom: 4px solid var(--nos-ambar);
+}
+
+.nosotros-page .section-parrafo {
+    grid-area: 1 / 1;
+    align-self: center;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    text-align: left;
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.nosotros-page .parrafo-img img {
+    grid-area: 1 / 2;
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    aspect-ratio: 4 / 4.4;
+    object-fit: cover;
+    border-radius: 4px 4px 0 0;
+    
+}
+
+// banderín "Desde 2019" sobre la foto (no necesita HTML)
+.nosotros-page .parrafo-img::before {
+    content: "Desde 2019";
+    grid-area: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    z-index: 2;
+    margin-top: 18px;
+    padding: 7px 28px 7px 14px;
+    font-family: "Oswald", sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.03em;
+    color: var(--nos-azul);
+    background: var(--nos-ambar);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%);
+}
+
+// ---- Datos destacados ----
+.nosotros-page .nos-datos {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    width: min(1100px, 100% - 2.5rem);
+    margin: -72px auto 0;
+}
+
+.nosotros-page .nos-dato {
+    padding: 1.25rem 1.5rem;
+    text-align: center;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 14px rgba(0, 18, 64, 0.12);
+}
+
+.nosotros-page .nos-dato b {
+    display: block;
+    font-family: "Oswald", sans-serif;
+    font-weight: 600;
+    font-size: 1.7rem;
+    line-height: 1.1;
+    color: var(--nos-azul);
+}
+
+.nosotros-page .nos-dato span {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.95rem;
+    color: var(--nos-suave);
+}
+
+// ---- Filosofía, misión y visión (.nosotros-cuadros) ----
+.nosotros-page .prox-fechas {
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.nosotros-page .nosotros-cuadros {
+    width: min(1100px, 100% - 2.5rem);
+    margin: 72px auto 0;
+    padding: 0;
+}
+
+.nosotros-page .section-title-nosotros {
+    display: block;
+    height: auto;
+    margin: 0;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-family: "Oswald", sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem);
+    letter-spacing: 0.01em;
+    color: var(--nos-azul);
+}
+
+// montañita bajo el título
+.nosotros-page .section-title-nosotros::after {
+    content: "";
+    display: block;
+    width: 34px;
+    height: 24px;
+    margin: 0.9rem auto 0;
+    background: var(--nos-ambar);
+    clip-path: polygon(0 100%, 32% 28%, 46% 52%, 70% 0, 100% 100%);
+}
+
+.nosotros-page .section-parrafo-grid {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--nos-suave);
+}
+
+.nosotros-page .section-parrafo-grid.filosofia {
+    max-width: 680px;
+    margin: 1.25rem auto 0;
+    text-align: center;
+}
+
+// 3 ejes
+.nosotros-page .nos-ejes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 2.25rem;
+}
+
+.nosotros-page .nos-eje {
+    padding: 1.5rem 1.5rem 1.75rem;
+    background: var(--nos-fondo);
+    border-radius: 12px;
+}
+
+.nosotros-page .nos-eje__ico {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: var(--nos-azul) center / 26px no-repeat;
+}
+
+.nosotros-page .nos-ico-users { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f9a825' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6'/%3E%3Ccircle cx='17' cy='9' r='2.5'/%3E%3Cpath d='M17.5 14c2.5.3 4 2.1 4 4.5'/%3E%3C/svg%3E"); }
+.nosotros-page .nos-ico-coin  { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f9a825' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.4-2.5-1.2M12 6.5V8m0 8v1.5'/%3E%3C/svg%3E"); }
+.nosotros-page .nos-ico-leaf  { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f9a825' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19C5 10 10 5 20 4c0 10-4 15-13 15z'/%3E%3Cpath d='M5 19c3-5 6-8 10-10'/%3E%3C/svg%3E"); }
+
+.nosotros-page .nos-eje h3 {
+    margin: 1rem 0 0.5rem;
+    font-family: "Oswald", sans-serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    color: var(--nos-azul);
+}
+
+.nosotros-page .nos-eje p {
+    margin: 0;
+    line-height: 1.65;
+    color: var(--nos-suave);
+}
+
+// misión y visión: dos tarjetas con banderín
+.nosotros-page .nosotros-cuadros .nosotros-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 72px 0 0;
+}
+
+.nosotros-page .nosotros-cuadros .nosotros-grid > div {
+    padding: 0 1.75rem 1.75rem;
+    border: 2px solid var(--nos-linea);
+    border-radius: 10px;
+    transition: border-color 0.2s ease;
+}
+
+.nosotros-page .nosotros-cuadros .nosotros-grid > div:hover {
+    border-color: var(--nos-ambar);
+}
+
+.nosotros-page .nosotros-cuadros .nosotros-grid .section-title-nosotros {
+    width: fit-content;
+    margin: 1.5rem 0 1rem -1.75rem;
+    padding: 7px 28px 7px 14px;
+    text-align: left;
+    text-transform: none;
+    font-size: 0.95rem;
+    letter-spacing: 0.03em;
+    color: var(--nos-azul);
+    background: var(--nos-ambar);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%);
+}
+
+.nosotros-page .nosotros-cuadros .nosotros-grid .section-title-nosotros::after {
+    content: none;
+}
+
+.nosotros-page .nosotros-cuadros .nosotros-grid .section-parrafo-grid {
+    text-align: left;
+    line-height: 1.7;
+}
+
+.nosotros-page .nosotros-grid.prox-fechas {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 0;
+    width: min(1100px, 100% - 2.5rem);
+    margin: 72px auto 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 2px 14px rgba(0, 18, 64, 0.12);
+}
+
+.nosotros-page .nosotros-grid-descripcion {
+    display: contents;
+}
+
+.nosotros-page .nosotros-img {
+    grid-column: 1;
+    grid-row: 1;
+    display: grid;
+    place-items: center;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 2rem 1.75rem 0;
+    background: var(--nos-azul);
+}
+
+.nosotros-page .nosotros-img::before {
+    content: "";
+    width: 140px;
+    height: 140px;
+    border: 4px solid var(--nos-ambar);
+    border-radius: 50%;
+    background: url(/static/img/Fotos\ Página/nosotros.webp) center 20% / cover no-repeat;
+}
+
+.nosotros-page .nosotros-grid-descripcion-div {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 0.75rem 1.75rem 2rem;
+    text-align: center;
+    background: var(--nos-azul);
+}
+
+.nosotros-page .nosotros-grid-descripcion-div-title {
+    margin: 0.5rem 0 0.5rem;
+    text-align: center;
+    text-decoration: none;
+    font-family: "Oswald", sans-serif;
+    font-weight: 600;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.nosotros-page .nosotros-grid-descripcion-div-subtitle {
+    margin: 0;
+    text-align: center;
+    text-transform: none;
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.nosotros-page .nosotros-grid-descripcion-list {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: grid;
+    align-content: center;
+    margin: 0;
+    padding: 2rem;
+}
+
+.nosotros-page .nosotros-grid-descripcion-list-ul {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    text-transform: none;
+}
+
+.nosotros-page .nosotros-grid-descripcion-list-ul-li {
+    position: relative;
+    margin: 0;
+    padding: 0.7rem 0 0.7rem 2rem;
+    border-bottom: 1px solid var(--nos-linea);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    text-transform: none;
+    color: var(--nos-texto);
+}
+
+.nosotros-page .nosotros-grid-descripcion-list-ul-li:last-child {
+    border-bottom: 0;
+}
+
+// viñeta: silueta de montaña
+.nosotros-page .nosotros-grid-descripcion-list-ul-li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.1rem;
+    width: 20px;
+    height: 15px;
+    background: var(--nos-ambar);
+    clip-path: polygon(0 100%, 32% 28%, 46% 52%, 70% 0, 100% 100%);
+}
+
+// ---- Cierre ----
+.nosotros-page .nos-cta {
+    width: min(1100px, 100% - 2.5rem);
+    margin: 72px auto 0;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    background: var(--nos-fondo);
+    border-radius: 12px;
+}
+
+.nosotros-page .nos-cta p {
+    margin: 0;
+    font-family: "Oswald", sans-serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    color: var(--nos-azul);
+}
+
+.nosotros-page .nos-cta a {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding: 12px 28px;
+    border: 2px solid var(--nos-ambar);
+    border-radius: 10px;
+    font-family: "Oswald", sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--nos-azul);
+    text-decoration: none;
+    transition: background 0.25s ease;
+}
+
+.nosotros-page .nos-cta a:hover,
+.nosotros-page .nos-cta a:focus-visible {
+    background: var(--nos-ambar);
+}
+
+.nosotros-page .nos-cta a:focus-visible {
+    outline: 3px solid var(--nos-azul);
+    outline-offset: 3px;
+}
+
+// ---- Celular ----
+@media (max-width: 860px) {
+    .nosotros-page .parrafo-img {
+        grid-template-columns: 1fr;
+        gap: 2rem 0;
+        padding-bottom: 80px;
+    }
+
+    .nosotros-page .section-parrafo {
+        grid-area: 1 / 1;
+    }
+
+    .nosotros-page .parrafo-img img,
+    .nosotros-page .parrafo-img::before {
+        grid-area: 2 / 1;
+    }
+
+    .nosotros-page .parrafo-img img {
+        aspect-ratio: 16 / 10;
+    }
+
+    .nosotros-page .nos-datos {
+        grid-template-columns: 1fr;
+        margin-top: -56px;
+    }
+
+    .nosotros-page .nos-ejes,
+    .nosotros-page .nosotros-cuadros .nosotros-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nosotros-page .nosotros-grid.prox-fechas {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+    }
+
+    .nosotros-page .nosotros-grid-descripcion-list {
+        grid-column: 1;
+        grid-row: 3;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nosotros-page .nosotros-cuadros .nosotros-grid > div,
+    .nosotros-page .nos-cta a {
+        transition: none;
+    }
+}
