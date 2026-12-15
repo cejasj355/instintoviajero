@@ -42,7 +42,7 @@ def ver_salida(slug):
 
 
 TIPOS_SALIDA = {
-    'verano': 'Verano en Carlos Paz',
+    'trekking-carlos-paz': 'Verano en Carlos Paz',
     'trekking-cordoba': 'Trekking todo el año',
     'mendoza': 'Mendoza',
     'expedicion-de-montaña': 'Expediciones de montaña',
