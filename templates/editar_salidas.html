@@ -166,6 +166,15 @@
           </div>
         </div>
       </div>
+      <div class="adm-grid">
+        <div class="adm-campo adm-campo--ancho">
+          <label class="adm-label" for="salida-reserva">Información de reserva</label>
+          <p class="adm-ayuda">Escribí una indicación por línea.</p>
+          <textarea class="adm-input" name="salida-reserva" id="salida-reserva" rows="4">{% if salida.salida_reserva is not none %}{{ salida.salida_reserva }}{% else %}Se reserva abonando el 25%.
+Con la reserva se congela el precio.
+Grupos reducidos: reservá con anticipación.{% endif %}</textarea>
+        </div>
+      </div>
 
       {% if salida.meses_proximos != "None" %}
       <div class="adm-subgrupo">

@@ -5,6 +5,7 @@ from models import Blog, SalidaTrekking, Usuario
 from extensions import db, migrate
 from flask_ckeditor import CKEditor
 from flask_wtf import CSRFProtect
+from sqlalchemy import inspect, text
 import os
 import acciones, auth, admin
 from datetime import date
@@ -44,6 +45,16 @@ mail.init_app(app)
 
 with app.app_context():
     db.create_all()
+    # create_all() does not add columns to tables that already exist.
+    columnas_salida = {
+        columna['name']
+        for columna in inspect(db.engine).get_columns('salida_trekking')
+    }
+    if 'salida_reserva' not in columnas_salida:
+        with db.engine.begin() as conexion:
+            conexion.execute(text(
+                'ALTER TABLE salida_trekking ADD COLUMN salida_reserva TEXT'
+            ))
 
 
 # # Registrar Blueprints

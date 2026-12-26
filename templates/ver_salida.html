@@ -167,10 +167,15 @@
                 {% endif %}
                 <p class="salida-precio__tarjeta">Cuotas con tarjeta de crédito.</p>
 
+                {% set textos_reserva = salida.salida_reserva.split('\n') if salida.salida_reserva is not none else [
+                    'Se reserva abonando el 25%.',
+                    'Con la reserva se congela el precio.',
+                    'Grupos reducidos: reservá con anticipación.'
+                ] %}
                 <ul class="salida-reserva">
-                    <li>Se reserva abonando el 25%.</li>
-                    <li>Con la reserva se congela el precio.</li>
-                    <li>Grupos reducidos: reservá con anticipación.</li>
+                    {% for texto in textos_reserva %}
+                    {% if texto.strip() %}<li>{{ texto.strip() }}</li>{% endif %}
+                    {% endfor %}
                     {% if salida.finpromo %}<li>{{ salida.finpromo }}</li>{% endif %}
                 </ul>
 

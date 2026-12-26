@@ -183,6 +183,7 @@ def crear_post():
             subtitulo=request.form['subtitulo'],
             dias=request.form['dias-noches'],
             contado=request.form['precio-contado'],
+            salida_reserva=request.form.get('salida-reserva', '').strip(),
             dificultad=request.form['dificultad'],
             recorrido=request.form['recorrido'],
             encuentro=request.form['encuentro'],
@@ -270,6 +271,7 @@ def editar_salida(id):
         salida.subtitulo = request.form['subtitulo']
         salida.dias = request.form['dias-noches']
         salida.contado = request.form['precio-contado']
+        salida.salida_reserva = request.form.get('salida-reserva', '').strip()
         salida.dificultad = request.form['dificultad']
         salida.recorrido = request.form['recorrido']
         salida.encuentro = request.form['encuentro']

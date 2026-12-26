@@ -27,6 +27,7 @@ class SalidaTrekking(db.Model):
     subtitulo = db.Column(db.String(150))
     dias = db.Column(db.String(50))
     contado = db.Column(db.String(50))
+    salida_reserva = db.Column(db.Text)
     lugarsalida = db.Column(db.String(100))
     dificultad = db.Column(db.String(50))
     recorrido = db.Column(db.Text)
