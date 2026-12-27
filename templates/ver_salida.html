@@ -94,7 +94,7 @@
                             aria-label="{{ loop.index }} de {{ loop.length }}">
                             <img src="{{ url_for('static', filename='uploads/' ~ f) }}"
                                 alt="{{ salida.titulo }}, foto {{ loop.index }}"
-                                width="1200" height="750" decoding="async"
+                                width="1000" height="800" decoding="async"
                                 {% if not loop.first %}loading="lazy"{% endif %}>
                         </li>
                         {% endfor %}

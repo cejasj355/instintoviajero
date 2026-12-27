@@ -1804,14 +1804,9 @@ form .btn-primary {
   width: 100%;
   max-width: 100%;
   height: auto;
-  aspect-ratio: 4/3;
+  aspect-ratio: 5/4;
   -o-object-fit: cover;
      object-fit: cover;
-}
-@media (min-width: 600px) {
-  .salida-carrusel__slide img {
-    aspect-ratio: 16/10;
-  }
 }
 .salida-carrusel__flecha {
   position: absolute;
