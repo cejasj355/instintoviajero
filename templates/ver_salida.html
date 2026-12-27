@@ -86,7 +86,7 @@
            
             {% set fotos = [salida.foto_uno, salida.foto_dos, salida.foto_tres] | select | list %}
             {% if fotos %}
-            <section class="salida-bloque" aria-roledescription="carrusel" aria-label="Fotos de {{ salida.titulo }}">
+            <section class="salida-bloque salida-bloque--galeria" aria-roledescription="carrusel" aria-label="Fotos de {{ salida.titulo }}">
                 <div class="salida-carrusel" data-carrusel>
                     <ul class="salida-carrusel__pista" tabindex="0" aria-label="Fotos, deslizá para ver más">
                         {% for f in fotos %}
@@ -94,7 +94,7 @@
                             aria-label="{{ loop.index }} de {{ loop.length }}">
                             <img src="{{ url_for('static', filename='uploads/' ~ f) }}"
                                 alt="{{ salida.titulo }}, foto {{ loop.index }}"
-                                width="800" height="1000" decoding="async"
+                                width="1080" height="1350" decoding="async"
                                 {% if not loop.first %}loading="lazy"{% endif %}>
                         </li>
                         {% endfor %}
@@ -313,10 +313,30 @@
         var total = pista.children.length;
         if (total < 2) return;
 
-        function actual() { return Math.round(pista.scrollLeft / pista.clientWidth); }
+        function posicion(i) {
+            var pistaRect = pista.getBoundingClientRect();
+            var slide = pista.children[i];
+            var slideRect = slide.getBoundingClientRect();
+            return pista.scrollLeft + slideRect.left - pistaRect.left -
+                (pista.clientWidth - slide.clientWidth) / 2;
+        }
+        function actual() {
+            var centro = pista.getBoundingClientRect().left + pista.clientWidth / 2;
+            var cercano = 0;
+            var menorDistancia = Infinity;
+            Array.prototype.forEach.call(pista.children, function (slide, i) {
+                var rect = slide.getBoundingClientRect();
+                var distancia = Math.abs(rect.left + rect.width / 2 - centro);
+                if (distancia < menorDistancia) {
+                    menorDistancia = distancia;
+                    cercano = i;
+                }
+            });
+            return cercano;
+        }
         function ir(i) {
             i = Math.max(0, Math.min(total - 1, i));
-            pista.scrollTo({ left: i * pista.clientWidth, behavior: 'smooth' });
+            pista.scrollTo({ left: posicion(i), behavior: 'smooth' });
         }
         function marcar() {
             var i = actual();

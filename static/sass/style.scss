@@ -1788,6 +1788,13 @@ form .btn-primary {
     @media (min-width: 768px) { padding: 1.75rem 2rem; }
 }
 
+.salida-bloque--galeria {
+    overflow: visible;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+}
+
 // Títulos de sección: dejan de ser bandas azules a todo el ancho
 .salida-h2 {
     margin: 0 0 1rem;
@@ -1868,19 +1875,19 @@ form .btn-primary {
 // ---------------------------------------------------------------------
 .salida-carrusel {
     position: relative;
-    width: 100%;
+    width: min(100%, 80vh);
     max-width: 100%;
     min-width: 0;
+    margin-inline: auto;
     border-radius: 10px;
     overflow: hidden;
-    background: var(--s-navy);
 
     &__pista {
         display: flex;
         width: 100%;
         min-width: 0;
         margin: 0;
-        padding: 0;
+        padding: 0 7.5%;
         list-style: none;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
@@ -1891,9 +1898,9 @@ form .btn-primary {
     }
 
     &__slide {
-        flex: 0 0 100%;
+        flex: 0 0 85%;
         min-width: 0;
-        scroll-snap-align: start;
+        scroll-snap-align: center;
 
         img {
             display: block;
