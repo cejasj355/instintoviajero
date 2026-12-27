@@ -1787,6 +1787,7 @@ form .btn-primary {
 }
 .salida-carrusel__pista {
   display: flex;
+  gap: 0.75rem;
   width: 100%;
   min-width: 0;
   margin: 0;
@@ -1794,7 +1795,7 @@ form .btn-primary {
   list-style: none;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scroll-behavior: auto;
+  scroll-behavior: smooth;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
